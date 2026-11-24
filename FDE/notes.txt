@@ -1180,7 +1180,7 @@ Optimisation de coût et valeur métier
         - Exemple : quand on fait le choix d'une data stack A plutôt qu'une stack B, C, ou D, on s'engage sur cette stack
           (apprentissage, installation, maintenance).
           Si il s'avère que le choix A n'est pas judicieux ou devient obsolète, quelles sont nos options? Est-ce que les
-          connaissances acquises ton transférables facilement? Est-ce que l'équipement acquis peut être changé facilement?
+          connaissances acquises sont transférables facilement? Est-ce que l'équipement acquis peut être changé facilement?
           Globalement, à quelle vitesse et à quel coût peut-on changer pour un meilleur/nouveau choix?
         - Afin d'analyser les TOCO de façon précise, il faut notamment analyser à quel point les techs qu'on s'apprête à choisir
           sont flexibles ou non.
@@ -1201,7 +1201,7 @@ Aujourd'hui vs. le futur : tech immutable vs. tech transitoire
       Effet Lindy : plus grand est le temps depuis lequel une tech a été établie, plus longtemps elle sera utilisée.
     - Tech transitoire : tech qui vont et viennent (e.g. les innombrables framework frontend JS des années 2010)
     - Conseils :
-        - Identifier à chaque fois que possibles des techs immutables tout au long du DEL
+        - Identifier chaque fois que possible des techs immutables tout au long du DEL
         - Construire/ajouter des techs transitoires autour des techs immutables
         - Réévaluer les outils utiliser tous les deux ans
         - Tester de nouvelles techs en gardant les pieds sur terre : en sachant que le projet ne sera peut-être pas viable, ou
@@ -1241,3 +1241,51 @@ Localisation (On premise, cloud, cloud hybride, multicloud)
           serveurs sur lesquels le code sera déployé.
         - Attention : une migration vers le cloud nécessite de changer radicalement la façon de penser les projets,
           spécifiquement au niveau financier.
+
+    - Cloud Hybride :
+        - Une partie de la charge de travail est migrée sur le cloud, tandis qu'une autre partie reste on-premise.
+        - Souvent des entreprises qui maintiendront indéfiniment certaine tâches et charge de travail on-premise, notamment parce
+          qu'elles ont acquis une excellence opérationnelle sur certains domaines (leur stack, leur hardware, etc.)
+        - Pattern assez commun et utile : faire la collecte de données on-premise et l'analytics sur le cloud. Cela permet de
+          transférer des données sur le cloud à bas coût, utiliser uniquement le hardware nécessaire pour l'analytics, puis
+          rapatrier les résultats, ce qui coûte cher mais vu que le volume à rapatrier est faible par rapport au volume de
+          données initial, le coût est acceptable.
+          Ce pattern peut être très utile pour faire du reverse ETL, entraîner un modèle de ML et le déployer ensuite on-premise, etc.
+
+    - Multicloud :
+        - Différentes charges de travail sont déployées sur différents cloud.
+        - Raison principale : profiter des avantages des meilleurs services de chaque cloud (e.g. Google Ads et analytics sur
+          Google Cloud, Azure pour la charge de travail liée à Microsoft, Amazon pour AWS Lambda, etc.)
+        - Désavantages :
+            - Coût de rapatriement des données
+            - Bottlenecks réseau
+            - Complexité de gestion/intégration inter-cloud
+            - Besoin de maîtriser beaucoup d'outils/d'interfaces différentes
+            - Complexité à maintenir une bonne sécurité
+        - Pour répondre à ces désavantages, un certain nombre de services "cloud of clouds" voient le jour, qui offrent une
+          couche d'abstraction pour utiliser plusieurs clouds à la fois de façon fluide et sans devoir connaître les détails :
+          réplication de données entre cloud, gestion de la charge de travail entre clouds, etc (e.g. Snowflake offre la
+          possibilité d'ouvrir des comptes GCP, AWS ou Azure depuis leur propre interface)
+
+    - Conseils :
+        - Choisir des techs pour les besoins métiers actuels, tout en gardant un oeil vers le futur
+        - Ne pas tomber dans le piège d'analyser chaque permutation d'architecture possible
+        - Choisir une plateforme selon les besoins métiers en privilégiant la simplicité et la flexibilité
+        - Ne pas choisir une stratégie multicloud ou cloud hybride complexe si il n'y a pas une raison indispensable :
+            - Servir de la donnée à plusieurs clients sur plusieurs clouds
+            - Régulations sur la localisation du stockage des données
+            - Besoin indispensables de plusieurs services spécifiques présents uniquement chez tel ou tel fournisseur cloud
+        - Préparer un plan de secours au cas où la stratégie/l'architecture/le fournisseur cloud ne fonctionne pas ou rencontre
+          un problème spécifique dans le temps.
+
+    - Rapatriement depuis le cloud :
+        - Plusieurs success stories de rapatriement de charge de travail depuis le cloud vers du on-premise/custom hardware
+          (DropBox, Blackblaze, Cloudflare, Netflix). Ce ne sont que certaines portions spécifiques de la charge de travail qui
+          sont rapatriées, et c'est parce que le rapatriement permet le développement d'avantages métiers spécifiques à une
+          certaine échelle par rapport au cloud (ainsi qu'une économie en coûts cloud).
+          Ce genre de rapatriement n'est pas à généraliser à tous les cas, l'utilisation du cloud reste une bonne option flexible
+          pour la majorité des entreprises, tant qu'elles n'atteignent pas des échelles trop grandes pour le cloud (e.g. exaoctet
+          de stockage, terraoctet par seconde de traffic vers et depuis internet, etc.)
+
+
+Build vs. Buy

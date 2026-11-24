@@ -6,6 +6,7 @@ Consistency Models :
     - Strong Consistency
     - Weak Consistency
     - Eventual Consistency
+Content Delivery Network (CDN)
 Continuous Integration/Continuous Delivery (CI/CD)
 Data Observability Driven Development (DODD)
 Domain Driven Design
