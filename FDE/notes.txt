@@ -1289,3 +1289,87 @@ Localisation (On premise, cloud, cloud hybride, multicloud)
 
 
 Build vs. Buy
+
+Building : construire du software custom
+Buying : utiliser des solutions déjà existantes (open-source ou propriétaires, gratuites ou managed)
+Le conseil de FDE est d'utiliser des solutions existantes autant que possible, et de développer des outils custom uniquement
+quand cela fournit un avantage compétitif.
+
+    - Open Source Software (OSS) :
+        - Community-managed OSS :
+            - Type d'OSS qui est ouvert aux contributions et innovations de la communauté, à l'échelle du monde entier.
+            - Facteurs à prendre en compte dans le choix d'un community-managed OSS :
+            - Mindshare : Éviter les projets OSS qui ont peu d'adhésion ou de popularité (regarder les stats sur Github/Gitlab,
+              les issues ouvertes, les réponses, l'activité liée au projets sur des forums etc). Grosse communauté = meilleur
+              support tech, plus de contacts
+            - Maturité : Depuis quand le projet existe? Est-il toujours actif? Est-il utilisable en production? Y a-t-il des
+              retours d'expérience?
+            - Résolution de problème : Le DE sera-t-il seul pour résoudre les problèmes liés à la tech? Ou y a-t-il une
+              communauté pour aider?
+            - Management de projet : Comment le projet est géré? Les issues git sont-elles résolues/adressées? Quel process pour
+              soumettre une issue?
+            - Équipe : Qui sont les contibuteurs principaux? Est-ce qu'une entreprise sponsorise le projet?
+            - Relations dev et community management : Y a-t-il des initiatives pour encourager l'adoption de la tech? Y a-t-il
+              un chat (e.g. Slack) actif?
+            - Contributions : Est-ce que le projet encourage les contributions et accepte les pull request? Quels sont les
+              process associés?
+            - Roadmap : Y a-t-il une roadmap? Est-elle transparente?
+            - Hébergement et maintenance : A-t-on les ressources pour héberger et maintenir la tech? Quels sont les TCO et TOCO
+              associés, et comparés à l'utilisation d'une solution managed par l'équipe qui fournit la tech?
+            - Donner à la communauté : Si on adopte une solution OSS, il est de bon ton de rendre la pareille à la communauté
+              (aide financière, aide à l'adoption/utilisation de la tech, contribution de code)
+
+        - OSS commercial (COSS) :
+            - Modèle dans lequel le fournisseur d'un OSS offre le coeur de la tech gratuitement et propose une version payante
+              managed améliorée, souvent sous la forme de plateforme SaaS cloud (e.g. Databricks Spark, Confluent Kafka, DBT Labs
+              dbt)
+            - Le DE doit évaluer le dilemme : utiliser la version communautaire de l'OSS et la maintenir (mises à jour,
+              maintenance serveur ou container, pull requests de bugfix), ou payer une version managed pour se concentrer sur le
+              déploiement opérationnel
+            - Facteurs à prendre en compte dans le choix d'un COSS :
+            - Valeur : Quelle est la valeur ajoutée de la version payante/managed par rapport à la version gratuite? Est-ce que
+              les ajouts sont significatifs pour les besoins métiers de l'entreprise?
+            - Modèle de livraison : Comment le service sera-t-il accessible (téléchargement, API, interface web)?
+            - Support : Quel est le modèle de support du produit? Vient-il avec des coûts supplémentaires? Qu'est-ce qui est
+              compris et non-compris (donc à la charge technique du DE) dans le support?
+            - Releases et corrections de bugs : Est-ce que le cycle de releases ou de correction est transparent? Les mises à
+              jour sont-elles facilement accessibles?
+            - Pricing : Y a-t-il une offre à prix réduit avec paiement en gros d'un coup? Quels sont les avantages/inconvénients
+              par rapport à payer plus cher mais à l'utilisation (penser flexibilité)?
+            - Finance du fournisseur : Quelle est la santé financière du fournisseur du COSS? On veut éviter de se retrouver à
+              payer et se former sur une solution dont le fournisseur fera faillite bientôt.
+            - Support communautaire : Est-ce que le fournisseur contribue à la version communautaire de l'OSS? La tech
+              restera-elle viable si le fournisseur ferme?
+            - Il faut noter que si une tech OSS devient populaire, il est très possible qu'un fournisseur cloud tiers en propose
+              une version managed
+
+    - Walled Gardens Propriétaires
+        - Poduits logiciels en sources fermées
+
+        - Offres indépendantes :
+            - Une entreprise indépendante qui offre un outil data sous forme de solution propriétaire.
+            - Pas la transparence d'un OSS, mais peut très bien fonctionner, notamment comme service managed dans le cloud.
+            - Facteurs à prendre en compte dans le choix d'une offre indépendante :
+            - Interopérabilité : s'assurer que la solution s'intègre bien avec le reste des outils choisis (OSS, offres cloud,
+              autres offres indépendantes etc), essayer avant d'acheter
+            - Mindshare et parts de marché : Est-ce que la solution est populaire? Appréciée? A des bonnes reviews? Quelle part
+              de marché occupe-t-elle?
+            - Documentation et support : Y a-t-il une bonne documentation et une offre de support?
+            - Pricing : Le pricing est-il clair? Y a-t-il la possibilité de négocier un prix? Des obligations contractuelles sur
+              de futurs prix? Quelle flexibilité perd-on en signant un contrat?
+            - Longévité : Est-ce que le fournisseur vivra assez longtemps pour avoir un bon ROI sur l'adoption de sa solution? Se
+              renseigner sur la santé financière du fournisseur, sur les reviews utilisateur, poser des questions sur des forums,
+              etc.
+
+        - Offres de services propriétaires de plateformes cloud
+            - Les fournisseurs cloud développent souvent leurs propres services propriétaires pour du stockage, des DB, etc
+              (e.g. Amazon avec DynamoDB). Les fournisseurs cloud essaient de créer des écosystèmes cohérents et bien intégrés
+              afin de garder leurs clients (offrir une solution tout-en-un).
+            - Facteurs à prendre en compte dans le choix d'une offre propriétaire d'un fournisseur cloud :
+            - Comparaison performances vs. prix : L'offre cloud est-elle véritablement plus performante qu'une offre indépendante
+              ou une version OSS? Quel est le TCO du fait de choisir une offre cloud?
+            - Considérations d'achat : Est-il possible de faire baisser les coûts en achetant directement une capacité réservée
+              au fournisseur cloud? Ou en actant un accord d'engagement long terme?
+
+    - Conseils :
+        -
