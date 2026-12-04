@@ -1101,7 +1101,7 @@ Plusieurs considérations à prendre en compte pour le choix des techs dans le D
     - Localisation (On premise, cloud, cloud hybride, multicloud)
     - Build vs. Buy
     - Monolithe vs. Modulaire
-    - Serverlesse vs. Serveurs
+    - Serverless vs. Serveurs
     - Optimization, performances, guerre des benchmarks
     - Sujets sous-jacents du DEL
 
@@ -1372,4 +1372,52 @@ quand cela fournit un avantage compétitif.
               au fournisseur cloud? Ou en actant un accord d'engagement long terme?
 
     - Conseils :
-        -
+        - Connaître le domaine d'avantage compétitif de l'entreprise, et où il est intéressant d'investir de la ressource pour
+          créer des outils custom
+        - Préférer les solutions OSS et COSS
+        - Former une équipe data sur une tech managed pour en tirer tous les avantages produit beaucoup de valeur
+        - Ne pas attendre éternellement des décisions budgétaires de l'entreprise, tester des techs gratuites si possible
+
+
+Monolithe vs. Modulaire
+
+Monolithe : simplicité d'avoir tout au même endroit, rapidité à construire
+Modulaire : découplage, utiliser des techs spécialisées et hautement efficace sur leur tâche, interopérabilité avant tout
+Voyons les avantages et inconvénients des deux camps
+
+    - Monolithe :
+        - Avantages :
+            - Facilité de raisonnement, pas de changement de contexte ou d'aptation à pleins de techs différentes
+            - Un seul langage de programmation principal
+        - Inconvénients :
+            - Fragile : un bug localisé peut impacter tout le système
+            - Multitenancy compliquée : difficile de séparer les ressources entre users
+            - Changer pour un nouveau système sera coûteux en temps et argent, du fait du caractère "tout-en-un" du monolithe
+
+    - Modularité :
+        - Avantages :
+            - Limiter la complexité du domaine de responsabilité des équipes (se focaliser sur un seul service)
+            - Les composants d'un système modulaire sont facilement remplaçables, et pas limités à un seul langage de
+              programmation (tant que les composants peuvent communiquer via une API)
+            - Les techs data ont un support toujours meilleurs de l'interopérabilité
+            - L'impact du remplacement d'un composant par un autre est assez limité
+        - Inconvénients :
+            - Plus grande complexité
+            - Plus de sources de bugs
+            - L'interopérabilité peut être compliquée
+
+    - Le pattern du Monolithe Distribué
+        - Système distribué dans lequel différents services réalisent différentes tâches, mais les différents services et noeuds
+          du système partagent un ensemble de dépendances commune ou une codebase commune (e.g. un cluster Hadoop, qui héberge
+          Hive, Pig et Spark)
+        - Nécessité de gérer un environnement commun qui satisfait les besoins de tous les utilisateurs
+        - Complexité de mises à jour et d'installations, ou de devoir maintenir deux versions d'un même framework
+        - Airflow a ce même genre de problème : pour un job nécessitant une lib ou une dépendance particuière, cette dépendance
+          doit être installée sur tout le cluster
+        - Une solution au Monolithe Distribué : infra éphémère dans le cloud (chaque job se voit attribuer un serveur ou cluster
+          temporaire avec les dépendances installées, ce qui permet de s'affranchir des conflits entre jobs, sur des versions de
+          dépendances par ex)
+        - Autre solution : décomposer le Monolithe Distribué en plusieurs environnements en utilisant des containers
+
+
+Serverless vs. Serveurs
