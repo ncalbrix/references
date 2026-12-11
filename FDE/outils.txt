@@ -1,5 +1,8 @@
 Airflow : framework d'orchestration
 
+AWS :
+    - CloudFormation
+
 Beam : framework pour définir des pipelines de données en batch et streaming. Possède plusieurs
     SDKs (Java, Python, Go, Scala) et plusieurs back-end pour l'exécution des pipelines (Flink,
     Nemo, Spark, Google Cloud Dataflow, Hazelcast Jet, Twister2)
@@ -14,8 +17,24 @@ DuckDB :
 
 Flink : framework et moteur de calcul distribué sur des streams de données
 
+Google Cloud :
+    - Google Cloud Run
+    - Google App Engine
+    - BigQuery
+    - Deployment Manager
+
 Helm :
+
+Knative :
 
 Kubernetes :
 
+OpenFaaS :
+
+Prefect : framework d'orchestration
+
 Pulsar : plateform de messaging et de streaming open-source, faite pour le cloud
+
+Snowflake :
+
+Terraform :

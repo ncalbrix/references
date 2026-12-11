@@ -1421,3 +1421,77 @@ Voyons les avantages et inconvénients des deux camps
 
 
 Serverless vs. Serveurs
+
+Le serverless est une trend récente des fournisseurs cloud. Ça ne veut PAS dire qu'il n'y a pas de serveur, mais que la gestion
+des serveurs est cachée derrière une couche d'abstraction pour que les devs et ingés n'aient pas besoin de s'en occuper.
+Le serverless peut produire de la valeur très rapidement pour certains use cases mais être déconseillé pour d'autres.
+
+    - Serverless :
+        - Cette tendance a explosé avec l'arrivée de AWS Lambda en 2014
+        - Différents types de serverless :
+            - Function as a Service (FaaS) (e.g. AWS Lambda) : on paie quand le code/la function est invoquée.
+            - DB/Query Engine Serverless (e.g. BigQuery) : le système scale à 0, et on paie selon le volume de données consommé
+              par query, ainsi que un peu pour stocker des données
+            - Autres
+        - Quand est-ce que le serverless est utile?
+            - Dépend de l'application ainsi que du pricing
+            - Le FaaS peut devenir très inefficace pour un grand nombre d'événements (besoin d'invoquer une nouvelle instance de
+              la fonction par event) autant du point de vue financier (coût par invocation) que du point de vue technique (coût
+              temporel de réseau, etc); dans ces cas, préférer du multithreading ou multiprocessing
+            - Il faut toujours monitorer et modéliser
+                - Monitorer le coût par event dans une contexte réel
+                - Modéliser l'app en prenant en compte ce coût pour prévoir les coûts totaux; notamment prendre en compte les
+                  pires scénarios (DDoS, etc)
+
+    - Containers :
+        - Une des technologies opérationnelles les plus puissantes et populaires, utiles à la fois dans le serverless et dans les
+          microservices
+        - Un container package un seul user space isolé (e.g. un système de fichier et quelques processus); plusieurs containers
+          tournent sur le même OS en se partageant les ressources, et offrent les avantages de la virtualisation (isolation du
+          code, éviter les conflits de dépendances) sans les coûts associés au fait de faire tourner un OS complet
+        - Kubernetes : logiciel de gestion de container très populaire. Permet de faire du serverless car les équipes vont
+          déployer des fonctions ou app à travers Kubernetes dans des containers sans se soucier du serveur réel sur lequel ça
+          tourne.
+        - Attention quand même au niveau de la sécurité, les attaques de type Container Escape (acquérir des accès au niveau de
+          l'OS depuis l'intérieur d'un container) peuvent être courantes. L'utilisation de containers pose donc question
+          notamment pour la conception de systèmes multitenant
+        - Des fournisseurs cloud proposent des services pour gérer des containers (e.g. AWS Fargate, Google App Engine)
+        - Certaines plateformes traitent les containers comme des entités éphémères qui sont créées et rapidement détruites au
+          lieu d'être persistantes (e.g. OpenFaaS, Knative, Google Cloud Run)
+
+    - Comment évaluer serveurs vs. serverless
+        - Plusieurs aspects à prendre en compte :
+            - Coût : initialement, utiliser du serverless est très peu cher (paiement à l'invocation du code) par rapport au coût
+              de mise en place et de maintenance d'un serveur dédié. Néanmoins plus le service en question grandit et est
+              couramment utilisé, moins le serverless sera avantageux, et les coûts d'utilisation du serverless dépasseront
+              éventuellement le coût de gestion d'un serveur dédié.
+            - Puissance et customisation : certains frameworks serverless peuvent être assez limités dans ce qu'ils sont capables
+              de faire et dans leurs possibilités de customisation. Un serveur classique peut être customisé comme on l'entend.
+        - Considérations liées aux serveurs :
+            - S'attendre à ce qu'un serveur tombe en panne, cela arrivera tôt ou tard, donc éviter les serveurs trop custom et
+              fragiles, qui représenteront une vulnérabilité dans l'architecture. Traiter les serveurs comme des ressources
+              éphémères, créer des images ou des boot script pour installer les softwares et dépendances nécessaires afin de
+              pouvoir répliquer facilement les serveurs. Déployer sur les serveurs via des pipelines CI/CD.
+            - Utiliser des clusters et de l'autoscaling, prendre avantages des capacités de scaling dynamique des fournisseurs
+              cloud
+            - Traiter l'infra comme du code, automatiser les déploiements d'infrastructure avec des gestionnaires de déploiement
+              (e.g. Terraform, AWS CloudFormation, Google Cloud Deployment Manager)
+            - Utiliser des containers, notamment lors d'utilisation de dépendances complexes. Containers sur un seul serveur ou
+              sur un cluster avec Kubernetes
+
+    - De manière générale, l'utilisation de tech serverless est propice en première approche, comme POC ou prototype ou première
+      version, du fait de la simplicité et rapidité de mise en place. Néanmoins, le serverless peut rapidement devenir limité et
+      limitant en terme de tech, de charge de calcul, et en terme de coûts associés.
+
+
+Optimization, performances, guerre des benchmarks
+
+De manière générale, faire très attentions aux benchmarks disponibles sur le web, promettant des performances hors du commun, ou
+l'avantage flagrant d'une tech sur une autre. Souvent, les benchmarks peuvent être faits sur des très petits datasets, des cas
+qui ne reflètent pas les utilisations dans le monde réel, ou sur une tech optimisée pour un type d'opération vs. une tech qui ne
+l'est pas, etc.
+Dans la mesure du possible, toujours faire des tests sur des cas d'usage réels, des volumes de données réels, une charge de
+calcul réelle, etc.
+
+
+Sujets sous-jacents du DEL
