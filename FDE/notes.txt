@@ -1,3 +1,6 @@
+PARTIE I - FOUNDATION AND BUILDING BLOCKS
+
+
 Chapter 1 : Data Engineering Described
 
 Rôles du DE selon la maturité de l'utilisation de data dans l'entreprise (data maturity model) : 
@@ -70,6 +73,9 @@ Les langages que doit maîtriser un DE :
     - bash
 
     - Secondairement, il est utile d'avoir des notions parmi les langages suivant : JavaScript, R, Go, Rust, C/C++, C#, Julia
+
+
+
 
 
 Chapter 2 : The Data Engineering Lifecycle
@@ -495,6 +501,9 @@ Thèmes sous-jacent du DEL
               prendre en compte ces cas.
             - Il doit aussi être à l'aise avec la manipulation d'API, la récolte et transformation de données et formats, la
               gestion d'exceptions, le design de fonctions, classes et libs, etc.
+
+
+
 
 
 Chapter 3 : Designing Good Data Architecture
@@ -1082,6 +1091,9 @@ Qui est impliqué dans la Data Architecture ?
       Streaming unifié?)
 
 
+
+
+
 Chapter 4 : Choosing Technologies Across the Data Engineering Lifecycle
 
 Le Data Engineering est un domaine qui regorge de technologies différentes pour résoudre toute sorte de problème. C'est facile de
@@ -1102,7 +1114,7 @@ Plusieurs considérations à prendre en compte pour le choix des techs dans le D
     - Build vs. Buy
     - Monolithe vs. Modulaire
     - Serverless vs. Serveurs
-    - Optimization, performances, guerre des benchmarks
+    - Optimisation, performances, guerre des benchmarks
     - Sujets sous-jacents du DEL
 
 
@@ -1484,7 +1496,7 @@ Le serverless peut produire de la valeur très rapidement pour certains use case
       limitant en terme de tech, de charge de calcul, et en terme de coûts associés.
 
 
-Optimization, performances, guerre des benchmarks
+Optimisation, performances, guerre des benchmarks
 
 De manière générale, faire très attentions aux benchmarks disponibles sur le web, promettant des performances hors du commun, ou
 l'avantage flagrant d'une tech sur une autre. Souvent, les benchmarks peuvent être faits sur des très petits datasets, des cas
@@ -1495,3 +1507,83 @@ calcul réelle, etc.
 
 
 Sujets sous-jacents du DEL
+
+    - Data Management :
+        - Sujet vaste, ce n'est pas forcément très apparent si le fournisseur d'une tech suit les bonnes pratiques de Data
+          Management (conformité avec les régulations, sécurité, vie privée, qualité des données, gouvernances). Elles peuvent
+          par exemple être mises en place mais cachées derrière une UI limitée.
+        - Pour une tech managed (OSS ou pas), poser des questions de data management au fournisseur, par ex :
+            - Comment vous protégez-vous des failles, des fuites de données?
+            - Êtes-vous conformes aux différentes régulations (RGPD, etc)?
+            - Est-ce que vous offrez la possibilité que j'héberge moi-même mes propres données?
+            - Comment vous assurez-vous de la qualité des données?
+        - Pour une tech non-managed, s'assurer que la tech offre les fonctionnalités nécessaires à un bon data management.
+
+    - DataOps :
+        - Essentiellement des considérations de reprise sur erreur.
+        - Au moment d'évaluer une tech, voir quel niveau de contrôle on a pour le déploiement de nouveau code, si il y a des
+          systèmes d'alerting, etc.
+        - Pour une tech OSS ou non-managed, ce sera la responsabilité du DE : héberger du monitoring, normaliser le déploiement
+          de code
+        - Pour une tech managed, ce sera majoritairement la responsabilité du fournisseur. Il faut donc s'assurer de ses
+          pratiques, de sa transparence, de sa rapidité de réaction, si il fournit un ETA de reprise sur erreur, etc. Prendre
+          connaissance des SLA du fournisseur.
+
+    - Data Architecture :
+        - S'assurer de ne pas s'enfermer inutilement dans l'usage d'une tech (garder en tête le fait de faire au maximum des
+          choix réversibles), de l'interopérabilité des techs choisies, d'avoir un bon ROI.
+
+    - Orchestration, example d'Airflow :
+        - Tech d'orchestration majoritaire actuellement, communauté très active, bon rythme de mise à jour, de réponse face aux
+          bugs. Disponible comme tech managed ou à travers une distribution logiciel, à travers un certain nombre de
+          fournisseurs, tels que GCP, AWS, ou Astronomer.io
+        - Certains inconvénients :
+            - Scheduler et DB backend non-scalable et peuvent devenir des bottlenecks de performance et fiabilité
+            - Les parties scalables suivent le pattern du monolithe distribué (notamment, les dépendances doivent être
+              installées au global sur l'instance Airflow)
+            - Pas de support pour de la gestion de schema, du data lineage, du catalogage; développer et tester des DAGs peut
+              être pénible
+        - Se renseigner sur les alternatives, comme Prefect et Dagster
+
+    - Software Engineering :
+        - Toujours rechercher la simplicité et l'abstraction autant que possible; préférer des solutions disponibles,
+          commerciales ou open-source, à chaque fois que possible. Créer du code custom dans le domaine d'avantage compétitif de
+          l'entreprise (e.g. à Numberly : catalogue d'études réutilisables, calcul de segments en temps réel avec Synapse)
+
+
+
+
+
+
+
+PARTIE II - THE DATA ENGINEERING LIFECYCLE IN DEPTH
+
+
+Chapter 5 - Data Generation in Source Systems
+
+Ce chapitre se concentre sur la première partie du DEL : la génération de données. Avant de récolter les données brutes générées
+par les systèmes sources, le DE doit comprendre ces systèmes, leur fonctionnement et particularités, comment la donnée est
+générée, où elle est située.
+Le chapitre couvre quelques patterns opérationnels de systèmes sources répandus, et les types de systèmes sources importants.
+Les auteurs font la prédictions que le rôle du DE va de plus en plus se concentrer sur la compréhensions des interactions entre
+sources et destinations de données, alors que les tâches concrètes de déplacement et transformation de données seront de plus en
+plus simplifiées.
+
+
+Sources de données : comment la donnée est-elle créée?
+
+Les données sont partout autour de nous, ensemble non-organisé de faits et de chiffres sans contexte. Elles peuvent être créées
+de beaucoup de façons différentes, de façon analogique ou numérique.
+
+    - Données analogiques : données créées dans le monde réel, e.g. le langage parlé, le langage des signes, du texte écrit sur
+      du papier, de la musique produite par des instruments. La donnée analogique est de nature éphémère.
+    - Données numériques : données pouvant résulter de la conversion de données analogique sous une forme numérique (e.g. un 
+      enregistreur sur téléphone qui transforme la voix en format numérique), ou pouvant résulter du fonctionnement d'un système
+      numérique (e.g. un journal de transaction stocké dans une base de donnée suite à l'utilisation d'une carte de crédit)
+
+En tant que DE, il faut se familiariser le plus possible avec les systèmes sources avec lesquels on interagit, et la façon dont
+ils génèrent des données. Il faut faire l'effort de lire sa documentation si elle est disponible (e.g. dans le cas où un système
+source est une DB).
+
+
+Systèmes sources : idées principales
