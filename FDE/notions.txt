@@ -13,6 +13,10 @@ Domain Driven Design
 Edge Computing
 Edge Machine Learning
 Extract Transform Load (ETL)
+Formats de données :
+    - Parquet
+    - Avro
+    - OCR
 Identity and Access Management (IAM)
 Massively Parallel Processing (MPP)
 Modern Data Stack

@@ -1548,7 +1548,7 @@ Sujets sous-jacents du DEL
     - Software Engineering :
         - Toujours rechercher la simplicité et l'abstraction autant que possible; préférer des solutions disponibles,
           commerciales ou open-source, à chaque fois que possible. Créer du code custom dans le domaine d'avantage compétitif de
-          l'entreprise (e.g. à Numberly : catalogue d'études réutilisables, calcul de segments en temps réel avec Synapse)
+          l'entreprise (e.g. à Numberly : calcul de segments en temps réel avec Synapse)
 
 
 
@@ -1587,3 +1587,56 @@ source est une DB).
 
 
 Systèmes sources : idées principales
+
+    - Fichiers et données non-structurées :
+        - Simple séquence d'octets stockée sur un disque dur. Contient des paramètres locaux, des events, des logs, des images,
+          de l'audio, etc.
+        - Formats principaux avec lesquels le DE pourra interagir :
+            - Structurés : Excel, CSV
+            - Semi-structurés : JSON, XML, CSV
+            - Non-structurés : TXT, CSV
+        - Une très grand nombre de processus d'échange de données passe toujours par l'envoi ou le téléchargement de fichiers
+
+    - APIs :
+        - Standard pour échanger des données entre des systèmes
+        - En théorie, elles simplifient l'ingestion de données pour le DE, mais en pratique il faut souvent investir du temps
+          pour comprendre le fonctionnement, les particularités et paramètres d'une API, et maintenir un connecteur custom avec
+          celle-ci (sachant qu'en plus, une API peut évoluer dans le temps, il est préférable d'avoir une ligne de communication
+          avec le fournisseur de cette API)
+
+    - DB d'Application (système OLTP) :
+        - Une DB d'application stocke l'état d'une application spécifique (e.g. une db qui stocke les transactions et l'argent
+          disponible sur un compte bancaire)
+        - Typiquement, une DB d'application est un système OLTP (online transaction processing) : une DB qui peut lire et écrire
+          des enregistrements individuels à grande vitesse. Plus généralement, les systèmes OLTP fournissent une faible latence
+          et une haute concurrence (car l'application en question a potentiellement un grand nombre de users). Cela peut être
+          incarné par : un RDBMS (e.g. Postgre), un cluster de DB orientée document (e.g. MongoDB), une DB de graphe qui supporte
+          les transactions, etc.
+        - Les systèmes OLTP ne sont pas fait pour des use cases d'analytics, ou chaque query peut potentiellement lire un grand
+          volume de données.
+
+        - ACID :
+            - Ensemble de caractéristiques critique d'une DB : Atomicité, Consistence, Isolation, Durabilité
+                - Atomicité : une transaction est traitée comme une unité indissociable, qui réussit complètement ou échoue
+                  complètement
+                - Consistence : chaque lecture dans la DB retournera la dernière version de l'objet retrouvé
+                - Isolation : dans le cas de mises à jours concurrentes, l'état final de le DB sera cohérent avec l'exécution
+                  séquentielle de ces mises à jour selon l'ordre dans lequel elles ont été soumises
+                - Durabilité : les données commit ne seront jamais perdues, même en cas de perte de courant
+            - Une DB d'application n'a pas forcément besoin d'être ACID. Relâcher certaines contraintes (e.g. la consistence,
+              pour avoir à la place une consistence éventuelle) peut offrir un gain de performances.
+            - Néanmoins, une DB ACID offre des garanties fortes qui simplifient le travail de développement derrière.
+            - Le DE doit pouvoir travailler dans un contexte ACID et non-ACID, et savoir qu'est-ce que ces différences
+              impliquent, et notamment comprendre le modèle de consistence des DB avec lesquelles il travaille.
+
+        - OLTP et Analytics :
+            - Souvent, les petites entreprises effectuent des tâches d'analytics directement sur leur OLTP, mais ça ne peut pas
+              fonctionner à la longue ou passer à l'échelle (limitations techniques des systèmes OLTP, et partage des ressources
+              avec la gestion des transactions dues à l'application).
+            - Le DE doit comprendre le fonctionnement des systèmes OLTP et backends d'applications afin de mettre en place une
+              intégration de l'analytics qui ne dégrade pas les performances de l'application.
+            - Au fur et à mesure qu'une entreprise offre des capacités d'analytics à ses clients via un SaaS, vient le besoin
+              hybride d'avoir des mises à jour rapides (transactionnelles) combinées avec des capacités d'analytics. FDE appelle
+              ces systèmes hybrides des Applications de Données (Data Application)
+
+    - Système OLAP (Online Analytical Processing) :
