@@ -39,4 +39,6 @@ Pulsar : plateform de messaging et de streaming open-source, faite pour le cloud
 
 Snowflake :
 
+Streamlit :
+
 Terraform :

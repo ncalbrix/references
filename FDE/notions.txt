@@ -21,6 +21,9 @@ Identity and Access Management (IAM)
 Massively Parallel Processing (MPP)
 Modern Data Stack
 Object Storage
+Online Analytical Processing (OLAP) :
+    - Cube OLAP
+Online Transactionnal Processing (OLTP)
 Patterns de modélisation de données : Kimball, Inmon, Data Vault
 Personally Identifiable Information (PII)
 Principles of Good Data Architecture : 
@@ -39,3 +42,4 @@ Testing :
     - Smoke Testing
 Transactions ACID (atomicity, consistency, isolation, durability)
 Transactions BASE (basically available, soft state, and eventually consistent)
+Write-ahead Logging

@@ -1640,3 +1640,86 @@ Systèmes sources : idées principales
               ces systèmes hybrides des Applications de Données (Data Application)
 
     - Système OLAP (Online Analytical Processing) :
+        - Type de système conçu pour exécuter des grosses requêtes d'analytics, et peu efficace pour rechercher des lignes
+          individuelles (e.g. DB orientée colonne moderne). Typiquement, chaque requête impliquera de scanner un bloc minimal de
+          données d'une taille de 100mo ou plus. Esssayer de chercher des milliers d'objets individuels par seconde épuisera ce
+          type de système.
+        - Ici, un système OLAP se réfère à tout système supportant des requêtes d'analytics à grande échelle de façon
+          interactive, pas seulement les systèmes qui supportent les cubes OLAP (structure de donnée multi-dimensionnelle).
+        - Les systèmes OLAP sont typiquement utilisés en fin de chaîne pour de l'analytics, par des DA ou DS, mais les DE sont
+          aussi couramment ammenés à les utiliser comme systèmes sources, par exemple pour préparer de la donnée pour entraîner
+          un modèle de ML, ou faire dans une pipeline de reverse ETL.
+
+    - Change Data Capture (CDC) :
+        - Méthode pour extraire chaque event de changement (insertion, mise à jour, suppression) qui se produit dans une DB.
+        - Fréquemment utilisé pour reproduire des changements entre plusieurs DB en quasi-temps réel, ou pour produire un stream
+          d'events destiné à être traité en aval.
+        - Une CDC est générée différemment selon la tech de DB utilisée. Beaucoup de DB cloud NoSQL ont la possibilité d'envoyer
+          des logs ou streams d'events vers une localisation cible pour stockage.
+
+    - Logs :
+        - Un log capture des informations et metadonnées liées à des évènements qui se produisent dans un système (e.g. logs de
+          boot, de lancements et de crashs d'apps dans un OS).
+        - Sources d'informations riches, potentiellement utiles pour des systèmes en aval, comme de l'analytics, du ML, ou de
+          l'automatisation.
+        - Quelques sources classiques de logs : les OS, les applications, les serveurs, les containers, les réseaux, les
+          appareils IoT
+        - Au minimum un log devrait comprendre trois types d'informations :
+            - Qui : l'utilisateur, le système ou le compte de service associé à l'event (e.g. un user agent de browser, un user ID)
+            - Quoi : l'event en question et les metadonnées associées
+            - Quand : le timestamp de l'event loggé
+
+        - Encodage :
+            - Les logs peuvent être encodés de différentes manières
+            - Encodage binaire : type d'encodage custom par une application pour stockage efficace et lecture/écriture rapide
+              (e.g. logs de DB)
+            - Encodage semi-structuré : logs encodés en texte dans des formats semi-structurés (JSON la plupart du temps). Ce
+              type d'encodage est portable et lisible par des machines, mais moins efficace qu'une encodage binaire. Extraire de
+              la valeur de ce type de logs demande du code custom.
+            - Encodage en texte simple (non-structuré) : essentiellement consitués du contenu écrit dans la sortie standard de
+              systèmes ou d'applications. Il n'existe pas de standard associé. Ce type de log est souvent utile pour les ingés
+              mais les traiter programmatiquement est compliqué.
+
+        - Résolution et niveau de log :
+            - Résolution : quantité d'informations contenue dans un log. Par exemple, les logs d'une DB contiennent assez
+              d'information pour reconstruire son état à n'importe quel moment dans le temps (voir CDC). À l'inverse, capturer
+              tous les events de changement dans un gros système de données (e.g. un Data Warehouse) n'est pas viable.
+            - Niveau : condition requise pour qu'un event soit loggé (e.g. warning, debbugage, erreurs, etc). La plupart du
+              temps, les softwares proposent de configurer le niveau de logs pour écriture.
+
+        - Latence de logging : batch ou temps réel
+            - Les logs peuvent être écrits en batch dans un fichier, ou alors peuvent être écrits individuellement dans un
+              système de messaging comme Kafka ou Pulsar pour du traitement en temps réel.
+
+    - Logs de DB :
+        - Partie essentielle des systèmes de DB.
+        - Write-ahead Logging : typiquement des logs stockés dans un format binaire spécifique à la DB. Lorsqu'une DB reçoit une
+          requête de modification d'une table (insertion, mise à jour, suppression), chaque opération est loggée avant d'être
+          exécutée (ainsi que le résultat de son exécution).
+        - Ce système de logging permet de garantir de retrouver le dernier état de la DB en cas de panne, ainsi que de finir des
+          tâches qui auraient été interrompue par la panne.
+        - Ces logs sont très utiles pour le DE, particiulièrement pour le CDC pour générer un stream d'events à partir des
+          modifications en DB.
+
+    - CRUD :
+        - Create, Read, Update, Delete
+        - Pattern transactionnel très répandu en programmation. Représente les quatre opérations basiques de stockage persistant.
+        - Selon ce pattern, la donnée doit d'abord être créée, puis ensuite lue et/ou modifiée un certain nombre de fois, et
+          éventuellement supprimée si besoin.
+        - Les opérations CRUD sont supportées par la majorité des softwares (les API, les DB, etc).
+
+    - Insert-only :
+        - Pattern dans lequel au lieu de mettre à jour un enregistrement, on ajoute une nouvelle version de cet enregistrement à
+          la fin de la table avec un nouveau timestamp. En suivant ce pattern, une table contient directement son historique.
+        - Très utile pour des applications qui ont besoin d'accéder à un historique : c'est bien plus facile à utiliser qu'un CDC
+          (e.g. pour une application de banque où l'on veut avoir accès à l'historique des transactions réalisées et pas
+          seulement l'état actuel du compte).
+        - Souvent utilisé : une table insert-only séparée, pour des fins d'analytics, en conjonction avec une table CRUD pour
+          l'application elle-même.
+        - Quelques désavantages :
+            - Espace de stockage : les tables insert-only peuvent grandir très rapidement. Mettre en place des politiques de
+              suppression selon une durée de vie des enregistrements, ou un nombre maximum de lignes, partitions, etc.
+            - Coût plus élevé en recherche : il faut exécuter un max(timestamp) par ID pour trouver le dernier état d'un
+              enregistrement.
+
+    - Messages et Streams :
